@@ -5,14 +5,14 @@
 const GALLERY_KEY  = 'acapture_gallery';
 const MAX_PHOTOS   = 50;
 
-/* ── Load photos from storage ── */
+
 function galleryLoad() {
   try {
     return JSON.parse(localStorage.getItem(GALLERY_KEY)) || [];
   } catch { return []; }
 }
 
-/* ── Save photos to storage ── */
+
 function gallerySave(photos) {
   let saved = false;
   let maxAttempts = 15;
@@ -33,7 +33,7 @@ function gallerySave(photos) {
   }
 }
 
-/* ── Add a photo (dataURL) ── */
+
 function galleryAdd(dataURL, meta = {}) {
   const photos = galleryLoad();
   const entry = {
@@ -50,7 +50,7 @@ function galleryAdd(dataURL, meta = {}) {
   return entry;
 }
 
-/* ── Delete a photo by id ── */
+
 function galleryDelete(id) {
   const photos = galleryLoad().filter(p => p.id !== id);
   gallerySave(photos);
@@ -58,14 +58,14 @@ function galleryDelete(id) {
   renderGallery();
 }
 
-/* ── Clear all photos ── */
+
 function galleryClear() {
   localStorage.removeItem(GALLERY_KEY);
   updateGalleryBadge();
   renderGallery();
 }
 
-/* ── Update the badge count in nav ── */
+
 function updateGalleryBadge() {
   const badge = document.getElementById('gallery-badge');
   const count = galleryLoad().length;
@@ -73,7 +73,7 @@ function updateGalleryBadge() {
   badge.style.display = count > 0 ? 'inline-flex' : 'none';
 }
 
-/* ── Render the gallery grid ── */
+
 function renderGallery() {
   const grid  = document.getElementById('gallery-grid');
   const empty = document.getElementById('gallery-empty');
@@ -135,7 +135,7 @@ function renderGallery() {
   });
 }
 
-/* ── Download helper ── */
+
 function downloadPhoto(dataURL, filename) {
   const a = document.createElement('a');
   a.href = dataURL;
@@ -144,7 +144,7 @@ function downloadPhoto(dataURL, filename) {
   showToast('📥 Photo saved!', 'success');
 }
 
-/* ── Lightbox ── */
+
 let _lightboxPhoto = null;
 function openLightbox(photo) {
   _lightboxPhoto = photo;

@@ -336,12 +336,10 @@ input, select, textarea { font-family: inherit; }
   display: flex; align-items: center; justify-content: center;
   font-size: 0.6rem; color: var(--text-muted); font-weight: 600;
 }
-.fp-none-frame { background: var(--bg-hover); border: 1px dashed var(--glass-border); }
-.fp-polaroid { background: #fff; border: 4px solid #fff; padding-bottom: 12px; color: #333; }
-.fp-classic  { background: transparent; border: 2px solid var(--text-secondary); }
-.fp-neon-f   { background: #0a0a0a; border: 2px solid #0ff; box-shadow: 0 0 8px #0ff; color: #0ff; }
-.fp-hearts   { background: linear-gradient(135deg,#ff9a9e,#fad0c4); }
-.fp-stars    { background: linear-gradient(135deg,#1a1a2e,#16213e); }
+.fp-black { background: #0a0a0a; border: 2px solid #fff; color: #fff; }
+.fp-pink { background: #ffb3c6; border: 2px solid #ff8fab; color: #fb6f92; font-weight: bold; }
+.fp-blue { background: #a2d2ff; border: 2px solid #bde0fe; color: #fff; text-shadow: 0 0 2px #ffafcc; }
+.fp-acapture { background: linear-gradient(to bottom, #0d0d14, #1a0505); border: 2px solid #8B0000; color: #C41E3A; font-weight: bold; }
 
 /* ── Stickers ── */
 .sticker-panel { display: flex; flex-direction: column; gap: 8px; }
@@ -419,7 +417,7 @@ input, select, textarea { font-family: inherit; }
 
 .camera-wrapper {
   position: relative; width: 100%;
-  max-width: 560px;
+  max-width: 850px;
   aspect-ratio: 4/3;
   border-radius: var(--radius-xl);
   overflow: hidden;

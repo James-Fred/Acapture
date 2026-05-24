@@ -131,65 +131,58 @@ async function doCapture() {
 
   try {
     const mode = _currentMode;
-    const shotCount = mode === 'burst' ? 3 : (mode === 'strip2' ? 2 : mode === 'strip4' ? 4 : 1);
+    const shotCount = mode === 'strip2' ? 2 : mode === 'strip3' ? 3 : mode === 'strip4' ? 4 : 1;
     const isMulti   = shotCount > 1;
 
-    // Show progress bar for multi-shot
-    if (isMulti) {
-      showStripProgress(shotCount);
-    }
-
-    _stripQueue = [];
-
-    const captureOne = (index) => new Promise(resolve => {
-      // Flash
+    // Helper to capture a single photo
+    const captureOne = async (index) => {
       flashEffect();
       try {
         const dataURL = snapPhoto();
         _stripQueue.push(dataURL);
-        updateStripProgress(index + 1, shotCount);
-        resolve(dataURL);
+        if (isMulti) {
+          showStripProgress(shotCount);
+          updateStripProgress(_stripQueue.length, shotCount);
+        }
+        return dataURL;
       } catch (e) {
         showToast('Error snapping photo: ' + e.message, 'error');
         console.error(e);
-        resolve(null);
+        return null;
       }
-    });
+    };
 
-    if (mode === 'burst') {
-      // Rapid 3 shots with 700ms gap
-      for (let i = 0; i < 3; i++) {
-        await new Promise(r => setTimeout(r, i === 0 ? 0 : 700));
-        await captureOne(i);
+    if (mode === 'strip2' || mode === 'strip3' || mode === 'strip4') {
+      // Manual multi-shot
+      await captureOne(_stripQueue.length);
+      
+      _stripQueue = _stripQueue.filter(u => u !== null);
+      
+      if (_stripQueue.length >= shotCount) {
+        // Finished the strip sequence
+        setTimeout(() => hideStripProgress(), 1500);
+        showReviewScreen(mode, shotCount, true);
+      } else {
+        // Wait for next manual trigger
+        showToast(`Photo ${_stripQueue.length} of ${shotCount} captured. Press Space for next!`, 'info');
+        _capturing = false;
+        return; 
       }
-    } else if (isMulti) {
-      // Multi-shot with 1.2s gap between shots
-      for (let i = 0; i < shotCount; i++) {
-        if (i > 0) await new Promise(r => setTimeout(r, 1200));
-        await captureOne(i);
-      }
-    } else {
+    } 
+    else {
+      // Single
+      _stripQueue = [];
       await captureOne(0);
+      _stripQueue = _stripQueue.filter(u => u !== null);
+      showReviewScreen(mode, 1, false);
     }
-
-    _stripQueue = _stripQueue.filter(u => u !== null);
-    if (_stripQueue.length === 0) {
-      _capturing = false;
-      return;
-    }
-
-    if (isMulti) {
-      setTimeout(() => hideStripProgress(), 1500);
-    }
-
-    // Show the review screen
-    showReviewScreen(mode, shotCount, isMulti);
 
   } catch (err) {
     showToast('Capture error: ' + err.message, 'error');
     console.error(err);
-    _capturing = false;
   }
+
+  _capturing = false;
 }
 
 /* ── Post-Capture Review Flow ── */
@@ -201,9 +194,9 @@ async function showReviewScreen(mode, shotCount, isMulti) {
 
   let downloadTarget = [];
   
-  if (isMulti && (mode === 'strip2' || mode === 'strip4')) {
+  if (isMulti && (mode === 'strip2' || mode === 'strip3' || mode === 'strip4')) {
     // 1. Setup strip builder state
-    const layoutKey = mode === 'strip2' ? '2x1' : '4x1';
+    const layoutKey = mode === 'strip2' ? '2x1' : mode === 'strip3' ? '3x1' : '4x1';
     document.querySelector(`[data-layout="${layoutKey}"]`)?.click(); // Auto-select layout
     
     // 2. Populate photos
@@ -319,10 +312,9 @@ function snapPhoto() {
   }
 
   // Draw overlays
-  drawOverlaysOnCanvas(outCtx, W, H, null);
-
-  // Draw frame
-  drawFrameOnCanvas(outCtx, W, H, overlayState.frame);
+  if (typeof drawOverlaysOnCanvas === 'function') {
+    drawOverlaysOnCanvas(outCtx, W, H);
+  }
 
   // Using 0.8 quality to significantly reduce LocalStorage usage
   return canvas.toDataURL('image/jpeg', 0.8);
@@ -390,9 +382,15 @@ function initCamera() {
       const badge = document.getElementById('badge-mode');
       badge.textContent = btn.querySelector('span') ? btn.querySelector('span').textContent : btn.dataset.mode;
 
+      // Cancel any ongoing sequence if mode changed
+      _stripQueue = [];
+      hideStripProgress();
+
       // Sync strip layout when selecting strip modes
       if (_currentMode === 'strip2') {
         document.querySelector('[data-layout="2x1"]')?.click();
+      } else if (_currentMode === 'strip3') {
+        document.querySelector('[data-layout="3x1"]')?.click();
       } else if (_currentMode === 'strip4') {
         document.querySelector('[data-layout="4x1"]')?.click();
       }

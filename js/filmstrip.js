@@ -8,8 +8,7 @@ const stripState = {
   width:     400,
   height:    1200,
   photos:    [],      // array of dataURL strings (or null for empty slots)
-  stripColor:  '#111111',
-  borderColor: '#8B0000',
+  design:    'minimal-black', // minimal-black, pink-pop, blue-stripes, acapture
   showHoles:   true,
   showWatermark: true,
   caption:   'ACapture',
@@ -24,6 +23,8 @@ const LAYOUTS = {
   '4x1': { cols: 1, rows: 4, defaultW: 400,  defaultH: 1500 },
   '2x2': { cols: 2, rows: 2, defaultW: 800,  defaultH: 900  },
   '3x2': { cols: 2, rows: 3, defaultW: 800,  defaultH: 1200 },
+  '4x2': { cols: 2, rows: 4, defaultW: 800,  defaultH: 1500 },
+  '2x4-dup': { cols: 2, rows: 4, defaultW: 800,  defaultH: 1500, duplicate: true },
 };
 
 /* ── Init film strip UI ── */
@@ -66,11 +67,14 @@ function initFilmStrip() {
   });
 
   // Style controls
-  document.getElementById('strip-color').addEventListener('input', e => { stripState.stripColor = e.target.value; });
-  document.getElementById('border-color').addEventListener('input', e => { stripState.borderColor = e.target.value; });
-  document.getElementById('chk-holes').addEventListener('change', e => { stripState.showHoles = e.target.checked; });
-  document.getElementById('chk-watermark').addEventListener('change', e => { stripState.showWatermark = e.target.checked; });
-  document.getElementById('strip-caption').addEventListener('input', e => { stripState.caption = e.target.value; });
+  const chkHoles = document.getElementById('chk-holes');
+  if (chkHoles) chkHoles.addEventListener('change', e => { stripState.showHoles = e.target.checked; });
+  
+  const chkWatermark = document.getElementById('chk-watermark');
+  if (chkWatermark) chkWatermark.addEventListener('change', e => { stripState.showWatermark = e.target.checked; });
+  
+  const stripCaption = document.getElementById('strip-caption');
+  if (stripCaption) stripCaption.addEventListener('input', e => { stripState.caption = e.target.value; });
 
   // Generate button
   document.getElementById('btn-generate-strip').addEventListener('click', generateFilmStrip);
@@ -81,16 +85,13 @@ function initFilmStrip() {
   // Print button
   document.getElementById('btn-print-strip').addEventListener('click', printStrip);
 
-  // Print button
-  document.getElementById('btn-print-strip').addEventListener('click', printStrip);
-
   rebuildPhotoSlots();
 }
 
 /* ── Rebuild photo slot UI ── */
 function rebuildPhotoSlots() {
   const layout = LAYOUTS[stripState.layout];
-  const total  = layout.cols * layout.rows;
+  const total  = layout.duplicate ? layout.rows : (layout.cols * layout.rows);
   photoSlotCount = total;
 
   // Extend or trim photos array
@@ -176,69 +177,100 @@ async function generateFilmStrip() {
   const rows      = layout.rows;
   const W         = stripState.width;
   const H         = stripState.height;
-  const stripClr  = stripState.stripColor;
-  const borderClr = stripState.borderColor;
+  const design    = stripState.design;
 
   const canvas = document.getElementById('strip-canvas');
   canvas.width  = W;
   canvas.height = H;
   const ctx = canvas.getContext('2d');
 
-  /* ── Background ── */
-  ctx.fillStyle = stripClr;
-  ctx.fillRect(0, 0, W, H);
-
-  /* ── Border ── */
+  /* ── Background Design ── */
+  let stripClr = '#111111';
+  let borderClr = '#333333';
+  let fontClr = 'rgba(255,255,255,0.55)';
+  let accentClr = 'rgba(255,255,255,0.15)';
   const borderW = Math.max(3, W * 0.02);
-  ctx.strokeStyle = borderClr;
-  ctx.lineWidth   = borderW;
-  ctx.strokeRect(borderW/2, borderW/2, W-borderW, H-borderW);
 
-  /* ── Dimensions ── */
-  const holeSize    = Math.max(6, W * 0.04);
-  const holePad     = holeSize * 0.8;
-  const holeZoneW   = stripState.showHoles ? holeSize + holePad * 2 : 0;
+  if (design === 'minimal-black') {
+    stripClr = '#0a0a0a';
+    borderClr = '#ffffff';
+    fontClr = '#ffffff';
+    accentClr = '#ffffff';
+    ctx.fillStyle = stripClr;
+    ctx.fillRect(0, 0, W, H);
+    // Draw white border around the whole strip
+    ctx.strokeStyle = borderClr;
+    ctx.lineWidth = borderW * 1.5;
+    ctx.strokeRect(borderW, borderW, W - borderW*2, H - borderW*2);
+  } 
+  else if (design === 'pink-pop') {
+    stripClr = '#ffb3c6';
+    borderClr = '#ff8fab';
+    fontClr = '#fb6f92';
+    accentClr = '#fb6f92';
+    ctx.fillStyle = stripClr;
+    ctx.fillRect(0, 0, W, H);
+    // Draw fun polka dots
+    ctx.fillStyle = 'rgba(251, 111, 146, 0.2)';
+    for(let i=0; i<50; i++) {
+      ctx.beginPath();
+      ctx.arc(Math.random()*W, Math.random()*H, Math.random()*W*0.05, 0, Math.PI*2);
+      ctx.fill();
+    }
+  }
+  else if (design === 'blue-stripes') {
+    stripClr = '#a2d2ff';
+    borderClr = '#bde0fe';
+    fontClr = '#cdb4db';
+    accentClr = '#ffafcc';
+    ctx.fillStyle = stripClr;
+    ctx.fillRect(0, 0, W, H);
+    // Draw vertical stripes
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+    const stripeW = W * 0.05;
+    for(let x=0; x<W; x+=stripeW*2) {
+      ctx.fillRect(x, 0, stripeW, H);
+    }
+    // Draw some stars
+    ctx.fillStyle = '#ffafcc';
+    ctx.font = `${W*0.06}px serif`;
+    ctx.fillText('⭐', W*0.1, H*0.05);
+    ctx.fillText('⭐', W*0.9, H*0.08);
+    ctx.fillText('✨', W*0.8, H*0.95);
+  }
+  else if (design === 'acapture') {
+    stripClr = '#0d0d14';
+    borderClr = '#8B0000'; // Crimson
+    fontClr = '#C41E3A';
+    accentClr = '#C41E3A';
+    // Dark linear gradient
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, '#0d0d14');
+    grad.addColorStop(1, '#1a0505');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+    // Crimson border
+    ctx.strokeStyle = borderClr;
+    ctx.lineWidth = borderW;
+    ctx.strokeRect(borderW/2, borderW/2, W-borderW, H-borderW);
+  }
 
-  // For single-column strips, holes are on both sides
-  const leftHoleZone  = (cols === 1 && stripState.showHoles) ? holeZoneW : 0;
-  const rightHoleZone = (cols === 1 && stripState.showHoles) ? holeZoneW : 0;
+  // Dimensions
+  const leftHoleZone = 0;
+  const rightHoleZone = 0;
 
   // Footer area for caption/watermark
-  const footerH   = Math.max(20, H * 0.04);
-  const headerH   = Math.max(14, H * 0.02);
+  const footerH   = Math.max(40, H * 0.08); // larger bottom gap for Life4Cuts style
+  const headerH   = Math.max(20, H * 0.03);
 
   const contentW  = W - leftHoleZone - rightHoleZone - borderW*2;
   const contentH  = H - headerH - footerH - borderW*2;
 
   const cellW     = contentW / cols;
-  const cellPad   = Math.max(3, W * 0.015);
+  const cellPad   = Math.max(6, W * 0.035); // thicker frames around photos
   const cellH     = contentH / rows;
 
-  /* ── Draw perforation holes ── */
-  if (stripState.showHoles && cols === 1) {
-    ctx.fillStyle = 'rgba(0,0,0,0.85)';
-    const holeCount = rows * 2 + 2;
-    const holeSpacing = H / holeCount;
-    for (let i = 0; i < holeCount; i++) {
-      const hy = holeSpacing * (i + 0.5);
-      const hx_left  = borderW + holePad + holeSize/2;
-      const hx_right = W - borderW - holePad - holeSize/2;
-      // Left hole
-      ctx.beginPath();
-      ctx.roundRect(
-        hx_left - holeSize/2, hy - holeSize/2 * 1.6,
-        holeSize, holeSize * 1.6, holeSize * 0.25
-      );
-      ctx.fill();
-      // Right hole
-      ctx.beginPath();
-      ctx.roundRect(
-        hx_right - holeSize/2, hy - holeSize/2 * 1.6,
-        holeSize, holeSize * 1.6, holeSize * 0.25
-      );
-      ctx.fill();
-    }
-  }
+  // (Perforation holes removed for clean look)
 
   /* ── Draw each photo cell ── */
   const photoPromises = stripState.photos.map((dataURL, i) => {
@@ -256,17 +288,24 @@ async function generateFilmStrip() {
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < cols; col++) {
       const idx  = row * cols + col;
-      const img  = images[idx];
+      const photoIdx = layout.duplicate ? row : idx;
+      const img  = images[photoIdx];
       const cellX = borderW + leftHoleZone + col * cellW + cellPad;
       const cellY = borderW + headerH + row * cellH + cellPad;
       const drawW = cellW - cellPad * 2;
       const drawH = cellH - cellPad * 2;
 
-      // Cell background
-      ctx.fillStyle = 'rgba(0,0,0,0.6)';
+      // Cell border / background
+      ctx.fillStyle = design === 'minimal-black' ? '#ffffff' : (design === 'acapture' ? '#1a0505' : 'rgba(255,255,255,0.8)');
       ctx.beginPath();
       ctx.roundRect(cellX, cellY, drawW, drawH, Math.max(2, drawW * 0.02));
       ctx.fill();
+      
+      if (design === 'acapture') {
+        ctx.strokeStyle = '#8B0000';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
 
       if (img) {
         ctx.save();
@@ -299,57 +338,52 @@ async function generateFilmStrip() {
         ctx.restore();
       }
 
-      // Cell number badge
-      ctx.save();
-      ctx.fillStyle = 'rgba(0,0,0,0.5)';
-      const badgeR = Math.max(8, drawW * 0.06);
-      ctx.beginPath();
-      ctx.arc(cellX + badgeR*1.2, cellY + badgeR*1.2, badgeR, 0, Math.PI*2);
-      ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.6)';
-      ctx.font = `bold ${badgeR * 1.1}px Inter, sans-serif`;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(idx + 1, cellX + badgeR*1.2, cellY + badgeR*1.2);
-      ctx.restore();
+      // (Cell badges removed for clean look)
     }
   }
 
-  /* ── Footer: caption + watermark ── */
+  /* ── Footer: Logo + Date ── */
   const footerY = H - borderW - footerH;
-  if (stripState.caption) {
-    ctx.save();
-    const fSize = Math.max(9, footerH * 0.55);
-    ctx.font = `bold ${fSize}px 'Outfit', sans-serif`;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = 'rgba(255,255,255,0.55)';
-    ctx.fillText(stripState.caption, W/2, footerY + footerH/2);
-    ctx.restore();
-  }
+  
+  // Draw Logo (ACapture)
+  ctx.save();
+  const logoSize = Math.max(14, footerH * 0.4);
+  ctx.font = `bold ${logoSize}px 'Outfit', sans-serif`;
+  ctx.textAlign = 'center'; 
+  ctx.textBaseline = 'bottom';
+  ctx.fillStyle = fontClr;
+  ctx.fillText('ACapture', W/2, footerY + footerH * 0.55);
+  ctx.restore();
 
-  if (stripState.showWatermark) {
-    ctx.save();
-    const wSize = Math.max(7, footerH * 0.45);
-    ctx.font = `${wSize}px 'Inter', sans-serif`;
-    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = 'rgba(255,255,255,0.3)';
-    ctx.fillText('acapture.app', W - borderW - 8, footerY + footerH/2);
-    ctx.restore();
-  }
+  // Draw Date
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('en-US', { year:'numeric', month:'2-digit', day:'2-digit' }).replace(/\//g, '.');
+  ctx.save();
+  const dateSize = Math.max(8, footerH * 0.2);
+  ctx.font = `bold ${dateSize}px 'Inter', sans-serif`;
+  ctx.textAlign = 'center'; 
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = fontClr;
+  ctx.globalAlpha = 0.7;
+  ctx.fillText(dateStr, W/2, footerY + footerH * 0.65);
+  ctx.restore();
 
   /* ── Decorative header line ── */
-  ctx.save();
-  const grad = ctx.createLinearGradient(0, 0, W, 0);
-  grad.addColorStop(0,   'transparent');
-  grad.addColorStop(0.2, borderClr);
-  grad.addColorStop(0.8, borderClr);
-  grad.addColorStop(1,   'transparent');
-  ctx.strokeStyle = grad;
-  ctx.lineWidth   = Math.max(1, headerH * 0.3);
-  ctx.beginPath();
-  ctx.moveTo(borderW, borderW + headerH / 2);
-  ctx.lineTo(W - borderW, borderW + headerH / 2);
-  ctx.stroke();
-  ctx.restore();
+  if (design !== 'minimal-black' && design !== 'pink-pop' && design !== 'blue-stripes') {
+    ctx.save();
+    const grad = ctx.createLinearGradient(0, 0, W, 0);
+    grad.addColorStop(0,   'transparent');
+    grad.addColorStop(0.2, accentClr);
+    grad.addColorStop(0.8, accentClr);
+    grad.addColorStop(1,   'transparent');
+    ctx.strokeStyle = grad;
+    ctx.lineWidth   = Math.max(1, headerH * 0.3);
+    ctx.beginPath();
+    ctx.moveTo(borderW, borderW + headerH / 2);
+    ctx.lineTo(W - borderW, borderW + headerH / 2);
+    ctx.stroke();
+    ctx.restore();
+  }
 
   /* ── Show canvas, hide placeholder ── */
   canvas.classList.remove('hidden');

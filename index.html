@@ -71,9 +71,9 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M3 9a2 2 0 0 1 2-2h1l2-2h8l2 2h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
                 Single
               </button>
-              <button class="mode-btn" data-mode="burst" id="mode-burst">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m13 2-2 2.5h3L12 7"/><path d="M3 9a2 2 0 0 1 2-2h1l2-2h8l2 2h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3"/></svg>
-                Burst x3
+              <button class="mode-btn" data-mode="strip3" id="mode-strip3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="5" rx="1"/><rect x="3" y="10" width="18" height="5" rx="1"/><rect x="3" y="17" width="18" height="5" rx="1"/></svg>
+                <span>Strip 3</span>
               </button>
               <button class="mode-btn" data-mode="strip2" id="mode-strip2">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="7" rx="1"/><rect x="4" y="13" width="16" height="7" rx="1"/></svg>
@@ -213,69 +213,25 @@
         <!-- RIGHT: Overlays & Stickers -->
         <aside class="booth-sidebar right-sidebar">
 
-          <!-- Frames -->
-          <div class="sidebar-card" id="card-frames">
+          <!-- Strip Designs -->
+          <div class="sidebar-card" id="card-designs">
             <h3 class="card-title">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
-              Frames
+              Strip Designs
             </h3>
-            <div class="frame-grid" id="frame-grid">
-              <button class="frame-btn active" data-frame="none" id="frame-none">
-                <div class="frame-preview fp-none-frame">None</div>
+            <div class="frame-grid" id="design-grid">
+              <button class="frame-btn active" data-design="minimal-black" id="design-black">
+                <div class="frame-preview fp-black">Minimal Black</div>
               </button>
-              <button class="frame-btn" data-frame="polaroid" id="frame-polaroid">
-                <div class="frame-preview fp-polaroid">Polaroid</div>
+              <button class="frame-btn" data-design="pink-pop" id="design-pink">
+                <div class="frame-preview fp-pink">Pink Pop</div>
               </button>
-              <button class="frame-btn" data-frame="classic" id="frame-classic">
-                <div class="frame-preview fp-classic">Classic</div>
+              <button class="frame-btn" data-design="blue-stripes" id="design-blue">
+                <div class="frame-preview fp-blue">Blue Stripes</div>
               </button>
-              <button class="frame-btn" data-frame="neon" id="frame-neon-f">
-                <div class="frame-preview fp-neon-f">Neon</div>
+              <button class="frame-btn" data-design="acapture" id="design-acapture">
+                <div class="frame-preview fp-acapture">ACapture</div>
               </button>
-              <button class="frame-btn" data-frame="hearts" id="frame-hearts">
-                <div class="frame-preview fp-hearts">❤️ Love</div>
-              </button>
-              <button class="frame-btn" data-frame="stars" id="frame-stars">
-                <div class="frame-preview fp-stars">⭐ Stars</div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Stickers -->
-          <div class="sidebar-card" id="card-stickers">
-            <h3 class="card-title">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
-              Stickers
-            </h3>
-            <div class="sticker-panel" id="sticker-panel">
-              <div class="sticker-cats">
-                <button class="sticker-cat active" data-cat="emoji">😊 Emoji</button>
-                <button class="sticker-cat" data-cat="text">✍️ Text</button>
-                <button class="sticker-cat" data-cat="deco">✨ Deco</button>
-              </div>
-              <div class="sticker-grid" id="sticker-grid-emoji">
-                <!-- populated by JS -->
-              </div>
-              <div class="sticker-grid hidden" id="sticker-grid-text">
-                <div class="text-overlay-form">
-                  <input type="text" id="overlay-text-input" placeholder="Your text…" class="text-input" maxlength="40" />
-                  <div class="text-options">
-                    <input type="color" id="overlay-text-color" value="#ffffff" title="Text color" />
-                    <select id="overlay-font" class="select-sm">
-                      <option value="Outfit">Outfit</option>
-                      <option value="Inter">Inter</option>
-                      <option value="Georgia">Georgia</option>
-                      <option value="Courier New">Courier New</option>
-                      <option value="Impact">Impact</option>
-                    </select>
-                    <input type="range" id="overlay-font-size" min="12" max="72" value="28" class="range-sm" title="Font size" />
-                  </div>
-                  <button class="btn-sm btn-primary" id="btn-add-text">Add Text</button>
-                </div>
-              </div>
-              <div class="sticker-grid hidden" id="sticker-grid-deco">
-                <!-- populated by JS -->
-              </div>
             </div>
           </div>
 
@@ -283,15 +239,8 @@
           <div class="sidebar-card" id="card-stamp">
             <h3 class="card-title">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              Date Stamp
+              Overlays
             </h3>
-            <label class="toggle-row">
-              <span>Show date & time</span>
-              <div class="toggle" id="toggle-date">
-                <input type="checkbox" id="chk-date" />
-                <div class="toggle-slider"></div>
-              </div>
-            </label>
             <label class="toggle-row">
               <span>Show ACapture logo</span>
               <div class="toggle" id="toggle-logo">
@@ -336,17 +285,21 @@
                 </div>
                 <span>4×1</span>
               </button>
-              <button class="layout-btn" data-layout="2x2" id="layout-2x2">
-                <div class="layout-icon layout-2x2-icon">
-                  <div></div><div></div><div></div><div></div>
-                </div>
-                <span>2×2</span>
+              <button class="layout-btn" data-layout="2x2">
+                <div class="layout-icon layout-2x2-icon"><div></div><div></div><div></div><div></div></div>
+                2x2
               </button>
-              <button class="layout-btn" data-layout="3x2" id="layout-3x2">
-                <div class="layout-icon layout-3x2-icon">
-                  <div></div><div></div><div></div><div></div><div></div><div></div>
-                </div>
-                <span>3×2</span>
+              <button class="layout-btn" data-layout="3x2">
+                <div class="layout-icon layout-3x2-icon"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+                3x2
+              </button>
+              <button class="layout-btn" data-layout="4x2">
+                <div class="layout-icon layout-4x2-icon"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+                4x2
+              </button>
+              <button class="layout-btn" data-layout="2x4-dup">
+                <div class="layout-icon layout-4x2-icon"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+                2x4 (1+1)
               </button>
             </div>
           </div>
@@ -377,22 +330,7 @@
 
           <!-- Strip Style -->
           <div class="fs-card">
-            <h4 class="fs-card-title">Strip Style</h4>
-            <div class="style-row">
-              <label>Strip Color</label>
-              <input type="color" id="strip-color" value="#111111" class="color-pick" />
-            </div>
-            <div class="style-row">
-              <label>Border Color</label>
-              <input type="color" id="border-color" value="#8B0000" class="color-pick" />
-            </div>
-            <div class="style-row">
-              <label>Holes</label>
-              <div class="toggle">
-                <input type="checkbox" id="chk-holes" checked />
-                <div class="toggle-slider"></div>
-              </div>
-            </div>
+            <h4 class="fs-card-title">Strip Options</h4>
             <div class="style-row">
               <label>Watermark</label>
               <div class="toggle">
@@ -406,8 +344,18 @@
             </div>
           </div>
 
+          <!-- Photo Slots -->
+          <div class="fs-card">
+            <h4 class="fs-card-title">Select Photos</h4>
+            <div class="photo-slots" id="photo-slots">
+              <!-- populated by JS -->
+            </div>
+            <p style="font-size: 0.75rem; color: #9A97A8; text-align: center; margin-top: 8px;">Click empty slots to upload</p>
+          </div>
+
           <!-- Builder Action Buttons -->
           <div class="fs-actions">
+
             <button class="btn-primary w-full" id="btn-generate-strip">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h4l2-9 5 18 3-10h6"/></svg>
               Build Strip

@@ -1,16 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ACapture — Premium Photobooth Studio</title>
-  <meta name="description" content="ACapture is a premium photobooth web app with trending filters, film strips, stickers, and instant JPG printing." />
+  <meta name="description"
+    content="ACapture is a premium photobooth web app with trending filters, film strips, stickers, and instant JPG printing." />
   <meta name="theme-color" content="#8B0000" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
+
 <body>
 
   <!-- ═══════════════════════ SPLASH SCREEN ═══════════════════════ -->
@@ -35,19 +40,11 @@
         <img src="assets/logo.png" alt="ACapture" class="nav-logo" />
         <span class="nav-title">ACapture</span>
       </div>
-      <nav class="nav-tabs">
-        <button class="nav-tab active" data-view="booth" id="tab-booth">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M3 9a2 2 0 0 1 2-2h1l2-2h8l2 2h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-          Booth
-        </button>
-        <button class="nav-tab" data-view="filmstrip" id="tab-filmstrip">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 6V4M10 6V4M14 6V4M18 6V4M6 18v2M10 18v2M14 18v2M18 18v2"/><rect x="6" y="9" width="3" height="6" rx="1"/><rect x="11" y="9" width="3" height="6" rx="1"/><rect x="16" y="9" width="3" height="6" rx="1"/></svg>
-          Film Strip
-        </button>
-      </nav>
       <div class="nav-actions">
         <button class="btn-icon" id="btn-theme" title="Toggle theme">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
         </button>
       </div>
     </header>
@@ -63,24 +60,42 @@
           <!-- Timer / Mode -->
           <div class="sidebar-card" id="card-mode">
             <h3 class="card-title">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
               Capture Mode
             </h3>
             <div class="mode-grid">
               <button class="mode-btn active" data-mode="single" id="mode-single">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M3 9a2 2 0 0 1 2-2h1l2-2h8l2 2h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M3 9a2 2 0 0 1 2-2h1l2-2h8l2 2h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                </svg>
                 Single
               </button>
               <button class="mode-btn" data-mode="strip3" id="mode-strip3">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="5" rx="1"/><rect x="3" y="10" width="18" height="5" rx="1"/><rect x="3" y="17" width="18" height="5" rx="1"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="5" rx="1" />
+                  <rect x="3" y="10" width="18" height="5" rx="1" />
+                  <rect x="3" y="17" width="18" height="5" rx="1" />
+                </svg>
                 <span>Strip 3</span>
               </button>
               <button class="mode-btn" data-mode="strip2" id="mode-strip2">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="7" rx="1"/><rect x="4" y="13" width="16" height="7" rx="1"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="4" width="16" height="7" rx="1" />
+                  <rect x="4" y="13" width="16" height="7" rx="1" />
+                </svg>
                 Strip 2
               </button>
               <button class="mode-btn" data-mode="strip4" id="mode-strip4">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="8" height="8" rx="1" />
+                  <rect x="13" y="3" width="8" height="8" rx="1" />
+                  <rect x="3" y="13" width="8" height="8" rx="1" />
+                  <rect x="13" y="13" width="8" height="8" rx="1" />
+                </svg>
                 Strip 4
               </button>
             </div>
@@ -98,7 +113,11 @@
           <!-- Filters -->
           <div class="sidebar-card" id="card-filters">
             <h3 class="card-title">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83" />
+              </svg>
               Filters
             </h3>
             <div class="filter-grid" id="filter-grid">
@@ -167,18 +186,29 @@
               <div class="review-grid" id="review-grid"></div>
               <div class="review-actions">
                 <button class="btn-outline btn-lg" id="btn-retake">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                    <path d="M3 3v5h5" />
+                  </svg>
                   Retake
                 </button>
                 <button class="btn-primary btn-lg" id="btn-save-download">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
                   Download to Device
                 </button>
               </div>
             </div>
             <!-- No-camera placeholder -->
             <div class="no-camera" id="no-camera">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9a2 2 0 0 1 2-2h1l2-2h8l2 2h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M3 9a2 2 0 0 1 2-2h1l2-2h8l2 2h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <circle cx="12" cy="13" r="3" />
+                <line x1="1" y1="1" x2="23" y2="23" />
+              </svg>
               <p>Camera access required</p>
               <button class="btn-primary" id="btn-enable-camera">Enable Camera</button>
             </div>
@@ -192,14 +222,24 @@
           <!-- Capture Controls -->
           <div class="capture-controls">
             <button class="btn-icon-sm" id="btn-flip-camera" title="Flip camera">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6"/><path d="M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10"/><path d="M3.51 15a9 9 0 0 0 14.85 3.36L23 14"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 4v6h6" />
+                <path d="M23 20v-6h-6" />
+                <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10" />
+                <path d="M3.51 15a9 9 0 0 0 14.85 3.36L23 14" />
+              </svg>
             </button>
             <button class="btn-capture" id="btn-capture" title="Capture photo">
               <div class="capture-ring"></div>
               <div class="capture-dot"></div>
             </button>
             <button class="btn-icon-sm" id="btn-mirror" title="Mirror camera">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="3" x2="12" y2="21"/><polyline points="3 9 12 3 21 9"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="21" x2="21" y2="21"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="3" x2="12" y2="21" />
+                <polyline points="3 9 12 3 21 9" />
+                <line x1="3" y1="9" x2="21" y2="9" />
+                <line x1="3" y1="21" x2="21" y2="21" />
+              </svg>
             </button>
           </div>
 
@@ -216,7 +256,10 @@
           <!-- Strip Designs -->
           <div class="sidebar-card" id="card-designs">
             <h3 class="card-title">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <rect x="7" y="7" width="10" height="10" rx="1" />
+              </svg>
               Strip Designs
             </h3>
             <div class="frame-grid" id="design-grid">
@@ -238,7 +281,12 @@
           <!-- Date Stamp -->
           <div class="sidebar-card" id="card-stamp">
             <h3 class="card-title">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
               Overlays
             </h3>
             <label class="toggle-row">
@@ -259,7 +307,10 @@
       <div class="filmstrip-layout">
         <div class="filmstrip-controls">
           <h2 class="section-title">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 6V4M10 6V4M14 6V4M18 6V4M6 18v2M10 18v2M14 18v2M18 18v2"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="6" width="20" height="12" rx="2" />
+              <path d="M6 6V4M10 6V4M14 6V4M18 6V4M6 18v2M10 18v2M14 18v2M18 18v2" />
+            </svg>
             Film Strip Builder
           </h2>
 
@@ -269,36 +320,72 @@
             <div class="layout-grid">
               <button class="layout-btn active" data-layout="2x1" id="layout-2x1">
                 <div class="layout-icon layout-2x1-icon">
-                  <div></div><div></div>
+                  <div></div>
+                  <div></div>
                 </div>
                 <span>2×1</span>
               </button>
               <button class="layout-btn" data-layout="3x1" id="layout-3x1">
                 <div class="layout-icon layout-3x1-icon">
-                  <div></div><div></div><div></div>
+                  <div></div>
+                  <div></div>
+                  <div></div>
                 </div>
                 <span>3×1</span>
               </button>
               <button class="layout-btn" data-layout="4x1" id="layout-4x1">
                 <div class="layout-icon layout-4x1-icon">
-                  <div></div><div></div><div></div><div></div>
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                  <div></div>
                 </div>
                 <span>4×1</span>
               </button>
               <button class="layout-btn" data-layout="2x2">
-                <div class="layout-icon layout-2x2-icon"><div></div><div></div><div></div><div></div></div>
+                <div class="layout-icon layout-2x2-icon">
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                </div>
                 2x2
               </button>
               <button class="layout-btn" data-layout="3x2">
-                <div class="layout-icon layout-3x2-icon"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+                <div class="layout-icon layout-3x2-icon">
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                </div>
                 3x2
               </button>
               <button class="layout-btn" data-layout="4x2">
-                <div class="layout-icon layout-4x2-icon"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+                <div class="layout-icon layout-4x2-icon">
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                </div>
                 4x2
               </button>
               <button class="layout-btn" data-layout="2x4-dup">
-                <div class="layout-icon layout-4x2-icon"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+                <div class="layout-icon layout-4x2-icon">
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                </div>
                 2x4 (1+1)
               </button>
             </div>
@@ -340,7 +427,8 @@
             </div>
             <div class="style-row">
               <label>Caption</label>
-              <input type="text" id="strip-caption" value="ACapture" placeholder="Strip caption…" class="text-input-sm" maxlength="30" />
+              <input type="text" id="strip-caption" value="ACapture" placeholder="Strip caption…" class="text-input-sm"
+                maxlength="30" />
             </div>
           </div>
 
@@ -350,22 +438,33 @@
             <div class="photo-slots" id="photo-slots">
               <!-- populated by JS -->
             </div>
-            <p style="font-size: 0.75rem; color: #9A97A8; text-align: center; margin-top: 8px;">Click empty slots to upload</p>
+            <p style="font-size: 0.75rem; color: #9A97A8; text-align: center; margin-top: 8px;">Click empty slots to
+              upload</p>
           </div>
 
           <!-- Builder Action Buttons -->
           <div class="fs-actions">
 
             <button class="btn-primary w-full" id="btn-generate-strip">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h4l2-9 5 18 3-10h6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 12h4l2-9 5 18 3-10h6" />
+              </svg>
               Build Strip
             </button>
             <button class="btn-outline btn-lg hidden" id="btn-download-strip">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
               Download JPG
             </button>
             <button class="btn-outline btn-lg hidden" id="btn-print-strip">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg>
               Print
             </button>
           </div>
@@ -377,7 +476,10 @@
           <div class="strip-canvas-container" id="strip-canvas-container">
             <canvas id="strip-canvas" class="strip-canvas"></canvas>
             <div class="strip-placeholder" id="strip-placeholder">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 6V4M10 6V4M14 6V4M18 6V4M6 18v2M10 18v2M14 18v2M18 18v2"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="6" width="20" height="12" rx="2" />
+                <path d="M6 6V4M10 6V4M14 6V4M18 6V4M6 18v2M10 18v2M14 18v2M18 18v2" />
+              </svg>
               <p>Select photos and click Generate Strip</p>
             </div>
           </div>
@@ -390,7 +492,12 @@
       <div class="gallery-layout">
         <div class="gallery-header">
           <h2 class="section-title">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
             Your Gallery
           </h2>
           <div class="gallery-actions-bar">
@@ -400,7 +507,10 @@
         </div>
         <div class="gallery-grid" id="gallery-grid">
           <div class="gallery-empty" id="gallery-empty">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9a2 2 0 0 1 2-2h1l2-2h8l2 2h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 9a2 2 0 0 1 2-2h1l2-2h8l2 2h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <circle cx="12" cy="13" r="3" />
+            </svg>
             <p>No photos yet — go to Booth and start capturing!</p>
             <button class="btn-primary" id="btn-go-booth">Open Booth</button>
           </div>
@@ -437,4 +547,5 @@
   <script src="js/camera.js"></script>
   <script src="js/app.js"></script>
 </body>
+
 </html>
